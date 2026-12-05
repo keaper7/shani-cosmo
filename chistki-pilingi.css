@@ -748,6 +748,114 @@
   color: var(--cocoa);
 }
 
+/* Автор практикума */
+.mini-course #author {
+  padding-top: 0;
+  padding-bottom: clamp(52px, 7vw, 88px);
+}
+
+.mini-course__author {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 5vw, 66px);
+  align-items: center;
+  padding: clamp(18px, 3.4vw, 46px);
+  border: 1px solid var(--hair);
+  border-radius: var(--r-l);
+  background: linear-gradient(140deg, #f1e0d4, #fffbf6 78%);
+}
+
+.mini-course__author-photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--r-l) - 4px);
+  overflow: hidden;
+}
+
+.mini-course__author-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+.mini-course__author-photo::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(255, 246, 235, .48);
+  border-radius: calc(var(--r-l) - 11px);
+  pointer-events: none;
+}
+
+.mini-course__author-info .eyebrow {
+  margin-bottom: 12px;
+}
+
+.mini-course__author-info .h2 {
+  margin-bottom: 12px;
+}
+
+.mini-course__author-role {
+  margin: 0 0 12px;
+  color: var(--cocoa);
+  font-weight: 500;
+}
+
+.mini-course__author-copy {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--ink-70);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mini-course__author-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 17px;
+  padding-block: 16px;
+  border-block: 1px solid var(--hair);
+}
+
+.mini-course__author-stats dt {
+  color: var(--bronze);
+  font: 500 clamp(26px, 3.4vw, 43px)/1 var(--serif);
+}
+
+.mini-course__author-stats dd {
+  margin: 6px 0 0;
+  color: var(--ink-70);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.mini-course__author-link {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--bronze);
+  font-size: 14px;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .mini-course__author {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mini-course__author-photo {
+    aspect-ratio: 5 / 4;
+    max-height: 340px;
+  }
+
+  .mini-course__author-stats {
+    gap: 8px;
+  }
+}
+
 /* Отзывы */
 .mini-course .ph--rev .ph__zoom {
   position: absolute;
