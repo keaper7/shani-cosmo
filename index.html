@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Golos+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="chistki-pilingi.css?v=3">
+  <link rel="stylesheet" href="chistki-pilingi.css?v=4">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -217,8 +217,7 @@
         <h2 class="h2" id="mini-access">Выберите свой вариант</h2>
         <p class="lead">Начните с нужной темы или возьмите два урока и оба протокола в одном комплекте.</p>
 
-        <!-- Цены и платёжные ссылки добавляются после согласования. -->
-        <div class="plans">
+          <div class="plans">
           <article class="plan" id="offer-cleansing">
             <span class="mini-course__offer-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25"
@@ -226,6 +225,7 @@
             </span>
             <h3 class="plan__name">Чистка лица</h3>
             <p class="plan__meta">Чтобы увереннее работать с чисткой лица.</p>
+            <p class="plan__price"><b>12 900&nbsp;₽</b></p>
             <dl class="mini-course__offer-materials">
               <div>
                 <dt>Видеоурок</dt>
@@ -236,7 +236,7 @@
                 <dd>Последовательность чистки от подготовки до завершения.</dd>
               </div>
             </dl>
-            <button type="button" class="btn btn--ghost" disabled>Купить чистку</button>
+            <button type="button" class="btn btn--ghost" data-gc-offer="cleansing" aria-haspopup="dialog">Купить чистку</button>
           </article>
 
           <article class="plan" id="offer-peels">
@@ -246,6 +246,7 @@
             </span>
             <h3 class="plan__name">Пилинги</h3>
             <p class="plan__meta">Чтобы разобраться, какой пилинг подходит и что учесть перед процедурой.</p>
+            <p class="plan__price"><b>12 900&nbsp;₽</b></p>
             <dl class="mini-course__offer-materials">
               <div>
                 <dt>Видеоурок</dt>
@@ -256,7 +257,7 @@
                 <dd>Этапы пилинга, с которыми можно свериться при повторении урока.</dd>
               </div>
             </dl>
-            <button type="button" class="btn btn--ghost" disabled>Купить пилинги</button>
+            <button type="button" class="btn btn--ghost" data-gc-offer="peels" aria-haspopup="dialog">Купить пилинги</button>
           </article>
 
           <article class="plan plan--hl" id="offer-bundle">
@@ -266,6 +267,7 @@
             </span>
             <h3 class="plan__name">Чистка + пилинги</h3>
             <p class="plan__meta">Комплект для тех, кто хочет сравнить подходы к обеим процедурам.</p>
+            <p class="plan__price"><b>19 900&nbsp;₽</b></p>
             <dl class="mini-course__offer-materials">
               <div>
                 <dt>Два видеоурока</dt>
@@ -276,10 +278,9 @@
                 <dd>Отдельные последовательности этапов по чистке и пилингу.</dd>
               </div>
             </dl>
-            <button type="button" class="btn" disabled>Купить всё вместе</button>
+            <button type="button" class="btn" data-gc-offer="bundle" aria-haspopup="dialog">Купить всё вместе</button>
           </article>
         </div>
-        <p class="mini-course__availability">Покупка пока недоступна.</p>
 
         <aside class="mini-course__waitlist" id="waitlist" aria-labelledby="mini-waitlist">
           <span class="mini-course__waitlist-icon" aria-hidden="true">
@@ -510,6 +511,99 @@
       document.querySelectorAll('.mini-course__comparison-list li, .plans .plan, .mini-course__ornament')
         .forEach((item) => observer.observe(item));
     }
+  </script>
+  <!-- Покупка: формы GetCourse открываются в модальном окне.
+       Скрипт виджета подгружается только при первом открытии. -->
+  <dialog class="gcm" id="gc-modal" aria-labelledby="gc-modal-title">
+    <div class="gcm__panel">
+      <button class="gcm__x" type="button" data-gc-close aria-label="Закрыть окно покупки">✕</button>
+      <p class="gcm__eyebrow">Оформление покупки</p>
+      <h2 class="gcm__title" id="gc-modal-title"></h2>
+      <p class="gcm__price" id="gc-modal-price"></p>
+      <div class="gcm__body">
+        <p class="gcm__status" id="gc-modal-status" role="status">Загружаем форму оплаты…</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    /* Формы покупки GetCourse. Кнопка → свой виджет (data-gc-offer). */
+    (() => {
+      const OFFERS = {
+        cleansing: { title: 'Чистка лица',      price: '12 900 ₽', widget: '1696344', key: '759e0a9d30e8c94660d99d03323e7b15685b6fba' },
+        peels:     { title: 'Пилинги',          price: '12 900 ₽', widget: '1696349', key: 'bf6f68893d2985fcff3b5d058d5b92274efe1650' },
+        bundle:    { title: 'Чистка + пилинги', price: '19 900 ₽', widget: '1696350', key: '24f55dd15b1210569a8a01f7e3234b28d31ae013' },
+      };
+      const GC_ORIGIN = 'https://shanicosmo.getcourse.ru';
+      const modal = document.getElementById('gc-modal');
+      if (!modal || typeof modal.showModal !== 'function') return;
+
+      const body = modal.querySelector('.gcm__body');
+      const title = document.getElementById('gc-modal-title');
+      const price = document.getElementById('gc-modal-price');
+      const status = document.getElementById('gc-modal-status');
+      const slots = {};
+      let opener = null;
+
+      const setStatus = (text) => {
+        status.textContent = text;
+        status.hidden = !text;
+      };
+
+      /* Виджет сам сообщает высоту формы — значит, форма загрузилась */
+      window.addEventListener('message', (e) => {
+        if (e.origin !== GC_ORIGIN || !e.data || !e.data.height) return;
+        for (const [name, offer] of Object.entries(OFFERS)) {
+          if (e.data.uniqName === offer.key && slots[name]) {
+            slots[name].dataset.ready = '1';
+            if (!slots[name].hidden) setStatus('');
+          }
+        }
+      });
+
+      const mountWidget = (name) => {
+        const offer = OFFERS[name];
+        const slot = document.createElement('div');
+        slot.className = 'gcm__widget';
+        const script = document.createElement('script');
+        script.id = offer.key;
+        script.src = `${GC_ORIGIN}/pl/lite/widget/script?id=${offer.widget}`;
+        /* Скрипт GetCourse стартует на DOMContentLoaded; страница уже загружена,
+           поэтому запускаем его своим событием, как предусмотрено виджетом */
+        script.onload = () => document.dispatchEvent(new Event(`StartWidget${offer.key}`));
+        script.onerror = () => setStatus('Не удалось загрузить форму. Обновите страницу или напишите нам в Telegram.');
+        slot.appendChild(script);
+        body.appendChild(slot);
+        slots[name] = slot;
+      };
+
+      const open = (name, button) => {
+        const offer = OFFERS[name];
+        if (!offer) return;
+        opener = button;
+        title.textContent = offer.title;
+        price.textContent = offer.price;
+        if (!slots[name]) mountWidget(name);
+        for (const [key, slot] of Object.entries(slots)) slot.hidden = key !== name;
+        setStatus(slots[name].dataset.ready ? '' : 'Загружаем форму оплаты…');
+        document.documentElement.classList.add('gcm-open');
+        modal.showModal();
+        modal.querySelector('.gcm__panel').scrollTop = 0;
+      };
+
+      const close = () => modal.open && modal.close();
+
+      document.querySelectorAll('[data-gc-offer]').forEach((button) => {
+        button.addEventListener('click', () => open(button.dataset.gcOffer, button));
+      });
+      modal.querySelectorAll('[data-gc-close]').forEach((el) => el.addEventListener('click', close));
+      /* Клик по затемнению вокруг окна */
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+      modal.addEventListener('close', () => {
+        document.documentElement.classList.remove('gcm-open');
+        if (opener) opener.focus();
+      });
+    })();
   </script>
   <script src="script.js?v=6" defer></script>
 </body>
