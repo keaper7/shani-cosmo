@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Golos+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="chistki-pilingi.css?v=5">
+  <link rel="stylesheet" href="chistki-pilingi.css?v=8">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -155,13 +155,14 @@
           <div class="mini-course__author-info">
             <p class="eyebrow">Автор практикума</p>
             <h2 class="h2" id="mini-author">Лиана Шанибова</h2>
-            <p class="mini-course__author-role">Врач-дерматовенеролог и косметолог</p>
-            <p class="mini-course__author-copy">Автор курса «Косметология с 0». В практикуме Лиана разбирает, как выбрать чистку или пилинг с учётом состояния кожи и выстроить последовательность процедуры.</p>
+            <p class="mini-course__author-role">Врач-дерматовенеролог, косметолог, член Национального Альянса дерматовенерологов и косметологов РФ, автор научных статей, дипломированный педагог</p>
+            <p class="mini-course__author-copy">Автор курса «Косметология с 0» и практикума «Формула чистой кожи: чистки,пилинги». В практикуме Лиана разбирает, как правильно косметологу выбрать чистку или пилинг с учётом состояния кожи и выстроить грамотную последовательность процедуры.</p>
 
             <dl class="mini-course__author-stats">
               <div><dt>6+</dt><dd>лет в косметологии</dd></div>
-              <div><dt>5 500+</dt><dd>пациентов</dd></div>
+              <div><dt>7 000+</dt><dd>пациентов</dd></div>
               <div><dt>19</dt><dd>научных статей</dd></div>
+              <div><dt>200+</dt><dd>учениц по всей стране</dd></div>
             </dl>
 
             <a href="#reviews" class="mini-course__author-link">Отзывы учениц <span aria-hidden="true">↓</span></a>
@@ -191,7 +192,10 @@
               </ul>
               <aside class="mod__side">
                 <p class="mod__cap">Материалы урока</p>
-                <img class="mini-course__materials-art" src="assets/practicum-materials.svg" width="256" height="136" alt="" loading="lazy">
+                <figure class="mini-course__lesson-result">
+                  <img src="assets/lesson-cleansing-before-after.jpg" width="1000" height="874" alt="Кожа носа до и после чистки, крупный план" loading="lazy" decoding="async">
+                  <figcaption class="mini-course__lesson-labels"><span>До</span><span>После</span></figcaption>
+                </figure>
                 <ul>
                   <li><b>Видеоурок</b><span>«Чистка лица»</span></li>
                   <li><b>Протокол</b><span>Последовательность этапов чистки</span></li>
@@ -215,7 +219,10 @@
               </ul>
               <aside class="mod__side">
                 <p class="mod__cap">Материалы урока</p>
-                <img class="mini-course__materials-art" src="assets/practicum-materials.svg" width="256" height="136" alt="" loading="lazy">
+                <figure class="mini-course__lesson-result">
+                  <img src="assets/lesson-peels-before-after.jpg" width="1000" height="883" alt="Кожа лица до и после пилинга, вид сбоку" loading="lazy" decoding="async">
+                  <figcaption class="mini-course__lesson-labels"><span>До</span><span>После</span></figcaption>
+                </figure>
                 <ul>
                   <li><b>Видеоурок</b><span>«Пилинги»</span></li>
                   <li><b>Протокол</b><span>Этапы пилинга для повторения материала</span></li>
@@ -250,7 +257,6 @@
             </span>
             <h3 class="plan__name">Чистка лица</h3>
             <p class="plan__meta">Чтобы увереннее работать с чисткой лица.</p>
-            <p class="plan__price"><b>12 900&nbsp;₽</b></p>
             <dl class="mini-course__offer-materials">
               <div>
                 <dt>Видеоурок</dt>
@@ -261,6 +267,10 @@
                 <dd>Последовательность чистки от подготовки до завершения.</dd>
               </div>
             </dl>
+            <p class="plan__price">
+              <s>15&nbsp;990&nbsp;₽</s>
+              <b>12&nbsp;990&nbsp;₽</b>
+            </p>
             <button type="button" class="btn btn--ghost" data-gc-offer="cleansing" aria-haspopup="dialog">Купить чистку</button>
           </article>
 
@@ -271,7 +281,6 @@
             </span>
             <h3 class="plan__name">Пилинги</h3>
             <p class="plan__meta">Чтобы разобраться, какой пилинг подходит и что учесть перед процедурой.</p>
-            <p class="plan__price"><b>12 900&nbsp;₽</b></p>
             <dl class="mini-course__offer-materials">
               <div>
                 <dt>Видеоурок</dt>
@@ -282,6 +291,10 @@
                 <dd>Этапы пилинга, с которыми можно свериться при повторении урока.</dd>
               </div>
             </dl>
+            <p class="plan__price">
+              <s>15&nbsp;990&nbsp;₽</s>
+              <b>12&nbsp;990&nbsp;₽</b>
+            </p>
             <button type="button" class="btn btn--ghost" data-gc-offer="peels" aria-haspopup="dialog">Купить пилинги</button>
           </article>
 
@@ -292,7 +305,6 @@
             </span>
             <h3 class="plan__name">Чистка + пилинги</h3>
             <p class="plan__meta">Комплект для тех, кто хочет сравнить подходы к обеим процедурам.</p>
-            <p class="plan__price"><b>19 900&nbsp;₽</b></p>
             <dl class="mini-course__offer-materials">
               <div>
                 <dt>Два видеоурока</dt>
@@ -303,6 +315,10 @@
                 <dd>Отдельные последовательности этапов по чистке и пилингу.</dd>
               </div>
             </dl>
+            <p class="plan__price">
+              <s>22&nbsp;990&nbsp;₽</s>
+              <b>19&nbsp;990&nbsp;₽</b>
+            </p>
             <button type="button" class="btn" data-gc-offer="bundle" aria-haspopup="dialog">Купить всё вместе</button>
           </article>
         </div>
@@ -555,9 +571,9 @@
     /* Формы покупки GetCourse. Кнопка → свой виджет (data-gc-offer). */
     (() => {
       const OFFERS = {
-        cleansing: { title: 'Чистка лица',      price: '12 900 ₽', widget: '1696344', key: '759e0a9d30e8c94660d99d03323e7b15685b6fba' },
-        peels:     { title: 'Пилинги',          price: '12 900 ₽', widget: '1696349', key: 'bf6f68893d2985fcff3b5d058d5b92274efe1650' },
-        bundle:    { title: 'Чистка + пилинги', price: '19 900 ₽', widget: '1696350', key: '24f55dd15b1210569a8a01f7e3234b28d31ae013' },
+        cleansing: { title: 'Чистка лица',      price: '12 990 ₽', widget: '1696344', key: '759e0a9d30e8c94660d99d03323e7b15685b6fba' },
+        peels:     { title: 'Пилинги',          price: '12 990 ₽', widget: '1696349', key: 'bf6f68893d2985fcff3b5d058d5b92274efe1650' },
+        bundle:    { title: 'Чистка + пилинги', price: '19 990 ₽', widget: '1696350', key: '24f55dd15b1210569a8a01f7e3234b28d31ae013' },
       };
       const GC_ORIGIN = 'https://shanicosmo.getcourse.ru';
       const modal = document.getElementById('gc-modal');

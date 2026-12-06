@@ -310,9 +310,16 @@
 }
 
 .mini-course .plan__price {
-  margin: 0 0 18px;
-  padding: 0;
+  margin: 0 0 16px;
+  padding: 14px 0 0;
   border: 0;
+  border-top: 1px solid var(--hair);
+  gap: 5px;
+}
+
+.mini-course .plan__price s {
+  color: var(--ink-70);
+  font: 400 14px/1.35 var(--sans);
 }
 
 .mini-course .plan__price b {
@@ -674,10 +681,39 @@
   color: #69372e;
 }
 
-.mini-course__materials-art {
-  width: min(100%, 208px);
+.mini-course__lesson-result {
+  max-width: 430px;
+  margin: 12px auto 16px;
+  overflow: hidden;
+  border: 1px solid rgba(143, 89, 80, .24);
+  border-radius: 12px;
+  background: #fffbf6;
+}
+
+.mini-course__lesson-result img {
+  display: block;
+  width: 100%;
   height: auto;
-  margin: 0 auto 8px;
+}
+
+.mini-course__lesson-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(143, 89, 80, .24);
+  text-align: center;
+  font: 600 11px/1.35 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: #f0dfd6;
+  color: #69372e;
+}
+
+.mini-course__lesson-labels span {
+  padding: 8px 4px;
+}
+
+.mini-course__lesson-labels span + span {
+  border-left: 1px solid rgba(143, 89, 80, .24);
 }
 
 .mini-course .mod__side li {
@@ -790,6 +826,10 @@
   pointer-events: none;
 }
 
+.mini-course__author-info {
+  container-type: inline-size;
+}
+
 .mini-course__author-info .eyebrow {
   margin-bottom: 12px;
 }
@@ -814,8 +854,8 @@
 
 .mini-course__author-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
   margin: 22px 0 17px;
   padding-block: 16px;
   border-block: 1px solid var(--hair);
@@ -823,7 +863,8 @@
 
 .mini-course__author-stats dt {
   color: var(--bronze);
-  font: 500 clamp(26px, 3.4vw, 43px)/1 var(--serif);
+  font: 500 clamp(28px, 7.5cqi, 43px)/1 var(--serif);
+  white-space: nowrap;
 }
 
 .mini-course__author-stats dd {
@@ -831,6 +872,12 @@
   color: var(--ink-70);
   font-size: 12px;
   line-height: 1.4;
+}
+
+@container (min-width: 420px) {
+  .mini-course__author-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .mini-course__author-link {
@@ -849,10 +896,6 @@
   .mini-course__author-photo {
     aspect-ratio: 5 / 4;
     max-height: 340px;
-  }
-
-  .mini-course__author-stats {
-    gap: 8px;
   }
 }
 
