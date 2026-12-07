@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Golos+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="chistki-pilingi.css?v=8">
+  <link rel="stylesheet" href="chistki-pilingi.css?v=22">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -114,6 +114,7 @@
     </section>
 
     <section class="sec" id="shift" aria-labelledby="mini-shift">
+      <div class="mini-course__shift-light" aria-hidden="true"></div>
       <div class="wrap">
         <h2 class="h2" id="mini-shift">Какие изменения вас ждут</h2>
         <p class="lead">Вы сможете объяснить, почему выбрали процедуру, свериться с её этапами и понять, какое место она может занять в вашем прайсе.</p>
@@ -173,13 +174,15 @@
 
     <section class="sec sec--tint" id="program" aria-labelledby="mini-program">
       <div class="wrap">
-        <h2 class="h2" id="mini-program">Что разберём на уроках</h2>
-        <p class="lead">Уроки самостоятельные. Вы можете изучить одну тему или взять обе, чтобы сравнить подходы.</p>
+        <div class="mini-course__program-intro">
+          <h2 class="h2" id="mini-program">Что разберём на уроках</h2>
+          <p class="lead">Уроки самостоятельные. Вы можете изучить одну тему или взять обе, чтобы сравнить подходы.</p>
+        </div>
 
         <div class="mods" id="modules">
           <details class="mod" open>
             <summary class="mod__head">
-              <span class="mod__badge">Урок 1</span>
+              <span class="mod__badge">Урок <strong>1</strong></span>
               <span class="mod__title">Чистка лица</span>
               <span class="mod__c">Видео и протокол</span>
             </summary>
@@ -206,7 +209,7 @@
 
           <details class="mod">
             <summary class="mod__head">
-              <span class="mod__badge">Урок 2</span>
+              <span class="mod__badge">Урок <strong>2</strong></span>
               <span class="mod__title">Пилинги</span>
               <span class="mod__c">Видео и протокол</span>
             </summary>
@@ -249,7 +252,7 @@
         <h2 class="h2" id="mini-access">Выберите свой вариант</h2>
         <p class="lead">Начните с нужной темы или возьмите два урока и оба протокола в одном комплекте.</p>
 
-          <div class="plans">
+        <div class="plans">
           <article class="plan" id="offer-cleansing">
             <span class="mini-course__offer-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25"
@@ -260,7 +263,7 @@
             <dl class="mini-course__offer-materials">
               <div>
                 <dt>Видеоурок</dt>
-                <dd>Разбираю классическую чистку — одну из ключевых процедур в практике косметолога и основу для освоения профессиональных стандартов. Рассматриваем её особенности и учимся учитывать запрос клиента и состояние кожи.</dd>
+                <dd>Разбираем первую процедуру в косметологии. Рассматриваем её особенности и учимся учитывать запрос клиента и состояние кожи.</dd>
               </div>
               <div>
                 <dt>Протокол</dt>

@@ -1,6 +1,12 @@
 .mini-course {
   --r: 12px;
   --r-l: 22px;
+  --site-chocolate: #38261f;
+}
+
+.mini-course .hdr,
+.mini-course .ftr {
+  background: var(--site-chocolate);
 }
 
 .mini-course .btn {
@@ -105,6 +111,84 @@
 }
 
 /* Результаты практикума */
+.mini-course #shift {
+  isolation: isolate;
+}
+
+.mini-course__shift-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, transparent, #000 clamp(100px, 12vw, 170px));
+  background:
+    radial-gradient(ellipse at 100% 15%, #efd8c854, transparent 52%),
+    radial-gradient(ellipse at 0 90%, #e8c8b444, transparent 40%);
+}
+
+@media (min-width: 1000px) {
+  .mini-course__shift-light::before,
+  .mini-course__shift-light::after {
+    content: '';
+    position: absolute;
+  }
+
+  .mini-course__shift-light::before {
+    top: 3%;
+    right: -210px;
+    width: clamp(450px, 42vw, 650px);
+    height: clamp(380px, 36vw, 540px);
+    border-radius: 50%;
+    background:
+      radial-gradient(ellipse at 53% 44%, #fff8f13b 46%, transparent 58%),
+      radial-gradient(ellipse at center, transparent 47%, #c9957d30 59%, #f8e6d64d 67%, transparent 71%);
+    transform: translateY(0) rotate(-21deg);
+  }
+
+  .mini-course__shift-light::after {
+    bottom: 4%;
+    left: -190px;
+    width: clamp(405px, 35vw, 540px);
+    height: clamp(290px, 28vw, 420px);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, transparent 51%, #c68d732e 61%, #e7c1aa2b 67%, transparent 71%);
+    transform: translateY(0) rotate(24deg);
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mini-course #shift {
+        view-timeline-name: --practicum-shift;
+      }
+
+      .mini-course__shift-light::before,
+      .mini-course__shift-light::after {
+        animation: comparison-depth linear both;
+        animation-timeline: --practicum-shift;
+        animation-range: entry 0% exit 100%;
+      }
+
+      .mini-course__shift-light::before {
+        --depth-from: -42px;
+        --depth-to: 42px;
+        --depth-angle: -21deg;
+      }
+
+      .mini-course__shift-light::after {
+        --depth-from: 23px;
+        --depth-to: -23px;
+        --depth-angle: 24deg;
+      }
+
+      @keyframes comparison-depth {
+        from { transform: translateY(var(--depth-from)) rotate(var(--depth-angle)); }
+        to { transform: translateY(var(--depth-to)) rotate(var(--depth-angle)); }
+      }
+    }
+  }
+}
+
 .mini-course__comparison {
   --comparison-inset: clamp(18px, 2.6vw, 32px);
   --comparison-line: rgba(117, 73, 55, .19);
@@ -210,10 +294,24 @@
 .mini-course .plans {
   align-items: stretch;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 26px);
 }
 
 .mini-course .plan {
-  padding: clamp(24px, 2.65vw, 34px);
+  display: grid;
+  grid-template:
+    "name icon" auto
+    "meta meta" auto
+    "materials materials" 1fr
+    "price price" auto
+    "button button" auto
+    / minmax(0, 1fr) auto;
+  column-gap: 10px;
+  padding: clamp(18px, 2.15vw, 28px);
+}
+
+.mini-course .plan > .btn {
+  grid-area: button;
 }
 
 .mini-course .plan--hl {
@@ -221,25 +319,30 @@
 }
 
 .mini-course .plan__name {
-  font-size: clamp(29px, 2.7vw, 37px);
-  text-wrap: balance;
+  grid-area: name;
+  align-self: center;
+  margin: 0;
+  font-size: clamp(27px, 2.3vw, 36px);
 }
 
 .mini-course .plan__meta {
-  margin: 6px 0 18px;
+  grid-area: meta;
+  margin: 8px 0 14px;
   color: var(--ink-70);
   font-size: 15px;
   line-height: 1.55;
 }
 
 .mini-course__offer-materials {
-  flex: 1;
-  margin: 0 0 20px;
+  grid-area: materials;
+  align-self: start;
+  margin: 0 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
 }
 
-.mini-course__offer-materials > div {
-  border-top: 1px solid var(--hair);
-  padding-block: 12px;
+.mini-course__offer-materials > div + div {
+  margin-top: 11px;
 }
 
 .mini-course__offer-materials dt {
@@ -256,26 +359,6 @@
   line-height: 1.55;
 }
 
-@media (width > 900px) {
-  @supports (grid-template-rows: subgrid) {
-    .mini-course .plans {
-      row-gap: 0;
-    }
-
-    .mini-course .plan {
-      display: grid;
-      grid-row: span 7;
-      grid-template-rows: subgrid;
-    }
-
-    .mini-course__offer-materials {
-      display: grid;
-      grid-row: span 2;
-      grid-template-rows: subgrid;
-    }
-  }
-}
-
 @media (640px < width <= 900px) {
   .mini-course .plans {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -289,6 +372,10 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+  }
+
+  .mini-course .plan--hl .mini-course__offer-materials > div + div {
+    margin-top: 0;
   }
 
   .mini-course .plan--hl .btn {
@@ -310,11 +397,14 @@
 }
 
 .mini-course .plan__price {
-  margin: 0 0 16px;
-  padding: 14px 0 0;
+  grid-area: price;
+  flex-flow: row wrap;
+  align-items: baseline;
+  margin: 0 0 12px;
+  padding: 13px 0 0;
   border: 0;
   border-top: 1px solid var(--hair);
-  gap: 5px;
+  gap: 5px 12px;
 }
 
 .mini-course .plan__price s {
@@ -323,7 +413,7 @@
 }
 
 .mini-course .plan__price b {
-  font-size: clamp(34px, 3.2vw, 44px);
+  font-size: clamp(32px, 2.8vw, 41px);
 }
 
 .mini-course__waitlist {
@@ -611,14 +701,26 @@
 }
 
 .mini-course .mod__badge {
-  border-radius: 999px;
-  background: #f0dfd6;
+  display: grid;
+  place-items: center;
+  gap: 1px;
+  min-width: 46px;
+  padding: 1px clamp(10px, 1.4vw, 18px) 1px 0;
+  border-right: 1px solid #d5b6aa;
+  border-radius: 0;
+  background: transparent;
   color: #69372e;
+  font-size: 9px;
+  letter-spacing: .12em;
 }
 
-.mini-course .mod[open] .mod__badge {
-  background: #704038;
-  color: #fff8f1;
+.mini-course .mod__badge strong {
+  font: 500 clamp(26px, 3vw, 37px)/.87 var(--serif);
+  letter-spacing: 0;
+}
+
+.mini-course .mod[open] .mod__badge strong {
+  color: #833f36;
 }
 
 .mini-course .mod__title {
@@ -636,6 +738,26 @@
 
 .mini-course .mod__head::after {
   transition-duration: .25s;
+}
+
+@media (max-width: 640px) {
+  .mini-course .mod__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5px 12px;
+  }
+
+  .mini-course .mod__badge {
+    grid-row: span 2;
+  }
+
+  .mini-course .mod__title {
+    order: 0;
+  }
+
+  .mini-course .mod__c {
+    margin-left: 0;
+  }
 }
 
 .mini-course .mod__in {
@@ -673,7 +795,7 @@
   padding: clamp(16px, 2vw, 24px);
   border: 1px solid rgba(143, 89, 80, .24);
   border-radius: calc(var(--r-l) - 4px);
-  background: linear-gradient(145deg, #f3e4d7, #faf0e6);
+  background: #f5e9e0;
 }
 
 .mini-course .mod__cap {
@@ -686,7 +808,8 @@
   margin: 12px auto 16px;
   overflow: hidden;
   border: 1px solid rgba(143, 89, 80, .24);
-  border-radius: 12px;
+  padding: 5px;
+  border-radius: 4px;
   background: #fffbf6;
 }
 
@@ -699,12 +822,12 @@
 .mini-course__lesson-labels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid rgba(143, 89, 80, .24);
+  border-top: 1px solid #dfc5b9;
   text-align: center;
   font: 600 11px/1.35 var(--sans);
   letter-spacing: .12em;
   text-transform: uppercase;
-  background: #f0dfd6;
+  background: #f7eae2;
   color: #69372e;
 }
 
@@ -776,8 +899,9 @@
   overflow: hidden;
   border-color: rgba(78, 0, 0, .35);
   background:
-    radial-gradient(ellipse at 96% 4%, #efd3c7, transparent 62%),
-    linear-gradient(150deg, #f4e4d7, var(--paper) 66%);
+    radial-gradient(ellipse at 100% 0, #eac9ba, transparent 58%),
+    linear-gradient(150deg, #f7e9dc, var(--paper) 75%);
+  box-shadow: 0 18px 34px -28px rgba(89, 42, 30, .45);
 }
 
 .mini-course .plan--hl .plan__name {
@@ -798,7 +922,9 @@
   padding: clamp(18px, 3.4vw, 46px);
   border: 1px solid var(--hair);
   border-radius: var(--r-l);
-  background: linear-gradient(140deg, #f1e0d4, #fffbf6 78%);
+  background:
+    radial-gradient(ellipse at 5% 90%, #edd5c5, transparent 52%),
+    linear-gradient(132deg, #f5e7db, #fffbf6 78%);
 }
 
 .mini-course__author-photo {
@@ -1144,13 +1270,25 @@
   to { opacity: 1; }
 }
 
-/* Связующий переход под программой */
+/* Вступление к программе */
 .mini-course #program {
   padding-bottom: clamp(44px, 5vw, 72px);
-  background: radial-gradient(ellipse at 87% 14%, #f5e1d6, transparent 56%), var(--paper-2);
+  background: linear-gradient(125deg, #f8efe5 30%, #efdbcc 100%);
 }
 
-.mini-course #program .lead,
+.mini-course__program-intro {
+  margin-bottom: clamp(24px, 3.5vw, 42px);
+}
+
+.mini-course__program-intro .h2 {
+  margin-bottom: clamp(10px, 1.3vw, 18px);
+}
+
+.mini-course__program-intro .lead {
+  max-width: 59ch;
+  margin-bottom: 0;
+}
+
 .mini-course #access .lead {
   margin-bottom: clamp(24px, 3vw, 40px);
 }
@@ -1201,11 +1339,12 @@
 }
 
 .mini-course__offer-icon {
+  grid-area: icon;
+  align-self: start;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 20px;
+  width: 36px;
+  height: 36px;
   border: 1px solid rgba(115, 59, 52, .16);
   border-radius: 50%;
   background: #faf3e9;
@@ -1213,8 +1352,8 @@
 }
 
 .mini-course__offer-icon svg {
-  width: 28px;
-  height: 28px;
+  width: 21px;
+  height: 21px;
 }
 
 .mini-course .plan--hl .mini-course__offer-icon {
@@ -1231,10 +1370,6 @@
 
   .mini-course__engraving.mini-in {
     animation: mini-engraving-in .85s var(--ease);
-  }
-
-  .mini-course__comparison-list li.mini-in p + p {
-    animation: mini-wash .72s var(--ease);
   }
 
   .mini-course .plan.mini-in .mini-course__offer-icon path {
@@ -1260,11 +1395,6 @@
 @keyframes mini-engraving-in {
   from { opacity: .35; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
-}
-
-@keyframes mini-wash {
-  from { background-color: #faefe4; }
-  to { background-color: var(--comparison-after); }
 }
 
 
