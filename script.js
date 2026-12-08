@@ -282,6 +282,7 @@ document.querySelectorAll('.js-tg').forEach(el => {
       if (!target) return;
 
       e.preventDefault();
+      if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
       const offset = (header?.offsetHeight ?? 0) + 12;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
