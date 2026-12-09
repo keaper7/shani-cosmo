@@ -143,7 +143,7 @@
     background:
       radial-gradient(ellipse at 53% 44%, #fff8f13b 46%, transparent 58%),
       radial-gradient(ellipse at center, transparent 47%, #c9957d30 59%, #f8e6d64d 67%, transparent 71%);
-    transform: translateY(0) rotate(-21deg);
+    transform: rotate(-21deg);
   }
 
   .mini-course__shift-light::after {
@@ -153,7 +153,7 @@
     height: clamp(290px, 28vw, 420px);
     border-radius: 50%;
     background: radial-gradient(ellipse at center, transparent 51%, #c68d732e 61%, #e7c1aa2b 67%, transparent 71%);
-    transform: translateY(0) rotate(24deg);
+    transform: rotate(24deg);
   }
 
   @supports (animation-timeline: view()) {
@@ -166,24 +166,22 @@
       .mini-course__shift-light::after {
         animation: comparison-depth linear both;
         animation-timeline: --practicum-shift;
-        animation-range: entry 0% exit 100%;
+        animation-range: cover 12% cover 88%;
       }
 
       .mini-course__shift-light::before {
-        --depth-from: -42px;
-        --depth-to: 42px;
-        --depth-angle: -21deg;
+        --depth-from: -78px;
+        --depth-to: 78px;
       }
 
       .mini-course__shift-light::after {
-        --depth-from: 23px;
-        --depth-to: -23px;
-        --depth-angle: 24deg;
+        --depth-from: 56px;
+        --depth-to: -56px;
       }
 
       @keyframes comparison-depth {
-        from { transform: translateY(var(--depth-from)) rotate(var(--depth-angle)); }
-        to { transform: translateY(var(--depth-to)) rotate(var(--depth-angle)); }
+        from { translate: 0 var(--depth-from); }
+        to { translate: 0 var(--depth-to); }
       }
     }
   }
