@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 290" fill="none">
+  <defs>
+    <linearGradient id="glass">
+      <stop stop-color="#b67754" stop-opacity=".48"/>
+      <stop offset=".07" stop-color="#fffdf5" stop-opacity=".9"/>
+      <stop offset=".16" stop-color="#d6976f" stop-opacity=".4"/>
+      <stop offset=".3" stop-color="#fffdf6"/>
+      <stop offset=".43" stop-color="#fff9ee" stop-opacity=".35"/>
+      <stop offset=".8" stop-color="#db996a" stop-opacity=".3"/>
+      <stop offset=".94" stop-color="#ad725d" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#fffef2"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2=".8" y1="0" y2="1">
+      <stop stop-color="#c59d76" stop-opacity=".12"/>
+      <stop offset=".64" stop-color="#b07c5b" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#a26548" stop-opacity=".93"/>
+    </linearGradient>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c2845f" stop-opacity=".21"/>
+      <stop offset=".45" stop-color="#fffefa" stop-opacity=".96"/>
+      <stop offset=".76" stop-color="#b97953" stop-opacity=".41"/>
+      <stop offset="1" stop-color="#fffdf8" stop-opacity=".73"/>
+    </linearGradient>
+    <radialGradient id="oil" cx=".55" cy=".47" r=".6">
+      <stop stop-color="#fffadf" stop-opacity=".24"/>
+      <stop offset=".79" stop-color="#d19b63" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#a85d36" stop-opacity=".51"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(134 151) rotate(47)">
+    <path d="M-25-268V-61C-25-39-10-36-10-7Q-10 4 0 4T10-7C10-36 25-39 25-61V-268Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="1.25"/>
+    <path d="M-20-132C-12-123 10-123 20-132V-61C20-41 5-35 5-7Q5 0 0 0T-5-7C-5-35-20-41-20-61Z" fill="url(#oil)" stroke="url(#rim)"/>
+    <ellipse cy="-132" rx="20" ry="3.6" fill="url(#surface)"/>
+    <path d="M-16-264V-66C-16-39-5-39-6-12M19-92V-68" stroke="#fffdf8" stroke-linecap="round" stroke-width="3"/>
+    <path d="M13-230V-64C13-46 6-39 6-24" stroke="#a76946" stroke-opacity=".46"/>
+    <ellipse rx="9" ry="3" cy="1" fill="url(#glass)" stroke="#b37c5f" stroke-opacity=".66"/>
+  </g>
+  <path d="M132 152C131 169 117 174 117 187a15 15 0 0 0 30 0c0-11-12-19-11-34Z" fill="url(#oil)" stroke="url(#rim)"/>
+  <path d="M131 171Q111 194 133 199M144 183Q147 195 135 198" stroke="#fffdf7" stroke-width="2.5" stroke-linecap="round"/>
+  <g transform="translate(132 237)" stroke="url(#surface)">
+    <ellipse rx="122" ry="23" stroke-width="1.5"/>
+    <ellipse rx="94" ry="18" stroke-width="2"/>
+    <ellipse rx="53" ry="11" stroke-width="3.5"/>
+    <ellipse rx="36" ry="7" stroke-width="1.8"/>
+    <ellipse rx="12" ry="3" fill="url(#surface)"/>
+  </g>
+</svg>

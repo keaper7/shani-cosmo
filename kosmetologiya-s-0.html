@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Косметология с 0 — обучение для медсестёр и студентов-медиков | Лиана Шанибова</title>
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=3">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png?v=3">
@@ -48,10 +48,8 @@
   }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=7">
 <script>
   /* Анимацию появления включаем только если JS жив.
      Без этого флага контент виден сразу — страница не может «пропасть». */
@@ -681,16 +679,16 @@
 <a href="#" class="sticky js-tg" id="sticky">Забронировать · от 5 900 ₽</a>
 
 <!-- ══ ЛАЙТБОКС ОТЗЫВОВ ══ -->
-<div class="lb" id="lightbox" aria-hidden="true">
+<dialog class="lb" id="lightbox" aria-label="Отзывы учениц">
   <button class="lb__x" type="button" aria-label="Закрыть">✕</button>
   <button class="lb__nav lb__prev" type="button" aria-label="Предыдущий отзыв">‹</button>
   <button class="lb__nav lb__next" type="button" aria-label="Следующий отзыв">›</button>
   <figure class="lb__frame">
-    <img class="lb__img" src="" alt="">
+    <img class="lb__img" alt="">
   </figure>
-  <p class="lb__count"></p>
-</div>
+  <p class="lb__count" aria-live="polite"></p>
+</dialog>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

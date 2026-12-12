@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 680" fill="none">
+  <defs>
+    <linearGradient id="pearl" x1="0" y1="1" x2=".67" y2=".04">
+      <stop stop-color="#bc765d" stop-opacity=".5"/>
+      <stop offset=".29" stop-color="#e6ab8e" stop-opacity=".34"/>
+      <stop offset=".62" stop-color="#fff8eb" stop-opacity=".66"/>
+      <stop offset=".94" stop-color="#fffdfa" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#e4b59c" stop-opacity=".45"/>
+    </linearGradient>
+    <linearGradient id="silk" x1="1" y1=".68" x2=".18" y2=".45">
+      <stop stop-color="#d5987e" stop-opacity=".08"/>
+      <stop offset=".4" stop-color="#c88a70" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#f5d6be" stop-opacity=".09"/>
+    </linearGradient>
+    <linearGradient id="vein" x1="0" y1="1" x2=".85" y2=".08">
+      <stop stop-color="#bd7a5d" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#cc886a" stop-opacity=".07"/>
+    </linearGradient>
+    <g id="petal">
+      <path d="M0 0C-134-113-109-246-10-345 38-393 66-396 100-438 127-379 172-304 146-207 119-108 59-66 0 0Z" fill="url(#pearl)" stroke="#bb8064" stroke-opacity=".44" stroke-width="1.3"/>
+      <path d="M0 0C66-116 132-247 100-438 127-379 172-304 146-207 119-108 59-66 0 0Z" fill="url(#silk)"/>
+      <g stroke="url(#vein)" stroke-width="1.1">
+        <path d="M0 0Q-139-218 58-381M0 0Q-119-202 57-367M0 0Q-96-213 74-389M0 0C-75-226 46-311 88-406M0 0C-35-198 29-265 82-371M0 0C-17-156 30-253 83-345M0 0Q107-177 100-438M0 0C42-76 169-262 100-438M0 0Q141-170 119-341M0 0C61-73 135-183 130-289"/>
+      </g>
+      <path d="M0 0C-23-188 101-259 100-438M0 0C-97-101-105-221-8-341M0 0C93-134 176-249 100-438" stroke="#fffaf3" stroke-opacity=".85" stroke-width="2"/>
+    </g>
+  </defs>
+  <g transform="translate(-36 441)">
+    <use href="#petal" transform="rotate(-13) scale(1.05 .95)"/>
+    <use href="#petal" transform="rotate(32) scale(1.2 1.16)"/>
+    <use href="#petal" transform="rotate(96) scale(1 .88)"/>
+    <use href="#petal" transform="rotate(64) scale(.88 1.22)"/>
+    <use href="#petal" transform="rotate(12) scale(.82 .8)"/>
+    <use href="#petal" transform="rotate(41) scale(.71 .63)"/>
+    <use href="#petal" transform="rotate(84) scale(.65 .75)"/>
+  </g>
+</svg>

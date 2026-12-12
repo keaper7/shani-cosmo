@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" fill="none">
+  <defs>
+    <linearGradient id="veil" x1="0" y1=".1" x2=".95" y2=".95">
+      <stop stop-color="#b48366" stop-opacity=".14"/>
+      <stop offset=".23" stop-color="#fff8ed" stop-opacity=".56"/>
+      <stop offset=".4" stop-color="#f8d8ba" stop-opacity=".24"/>
+      <stop offset=".63" stop-color="#b77d63" stop-opacity=".32"/>
+      <stop offset=".83" stop-color="#fffaf4" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#e6b492" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#fffdf7" stop-opacity="0"/>
+      <stop offset=".31" stop-color="#fffdf7" stop-opacity=".93"/>
+      <stop offset=".61" stop-color="#e2b69a" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#ac694d" stop-opacity=".32"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2=".7" y2=".75">
+      <stop stop-color="#ad725c" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#a66750" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#d89f78" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#veil)" d="M518-31C495 157 185 92 77 259-12 396 196 555 407 663H142C31 557-61 400 55 254 204 66 367 156 367-31Z"/>
+  <path fill="url(#fold)" d="M682 71C542 259 144 129 77 259 1 407 393 352 711 555V408C385 302 76 380 112 262 152 130 548 308 682 167Z"/>
+  <path fill="url(#veil)" d="M77 259C127 165 293 200 458 137 375 201 138 182 112 262 81 365 342 328 506 363 302 345-6 412 77 259Z"/>
+  <g stroke="url(#edge)" stroke-width="1.25">
+    <path d="M518-31C495 157 185 92 77 259-12 396 196 555 407 663M367-31C367 156 204 66 55 254-61 400 31 557 142 663"/>
+    <path d="M682 71C542 259 144 129 77 259 1 407 393 352 711 555M682 167C548 308 152 130 112 262 76 380 385 302 711 408"/>
+    <path d="M337-16C313 138 189 54 37 237-69 365-26 518 81 632M578-30C512 168 233 83 99 230"/>
+  </g>
+  <g stroke="#fffdf6" stroke-linecap="round">
+    <path stroke-width="2.4" opacity=".8" d="M482-19C443 166 171 86 71 255-15 401 164 555 309 650M666 103C515 259 126 120 90 272 67 371 320 323 570 397"/>
+    <path opacity=".95" d="M457-11C423 147 225 95 109 211M678 151C520 292 147 133 105 263 68 377 373 308 672 426M26 337C4 454 103 575 190 651"/>
+  </g>
+</svg>

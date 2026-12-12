@@ -32,21 +32,62 @@ document.querySelectorAll('.js-tg').forEach(el => {
   document.querySelectorAll('.js-stream').forEach(el => { el.textContent = label; });
 })();
 
-/* ── Полоса прогресса чтения ── */
+/* Меню на небольших экранах */
+(() => {
+  const toggle = document.querySelector('.hdr__toggle');
+  if (!toggle) return;
+  const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target)) close();
+  });
+  document.addEventListener('focusin', event => {
+    if (event.target !== toggle && !menu.contains(event.target)) close();
+  });
+  matchMedia('(max-width: 1080px)').addEventListener('change', close);
+})();
+
+/* Прогресс и текущий раздел, включая изменение высоты при раскрытии уроков. */
 (() => {
   const bar = document.getElementById('progress');
   if (!bar) return;
 
-  let ticking = false;
+  const links = [...document.querySelectorAll('.hdr__nav a[href^="#"]')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  let frame = 0;
+  let active;
   const update = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : '0%';
-    ticking = false;
+    frame = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const line = Math.max(90, innerHeight * .36);
+    const current = sections.findIndex(section => {
+      if (!section) return false;
+      const {top, bottom} = section.getBoundingClientRect();
+      return top <= line && bottom > line;
+    });
+    bar.style.transform = 'scaleX(' + progress + ')';
+    if (current === active) return;
+    active = current;
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
   };
-
-  addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
   update();
 })();
 
@@ -56,6 +97,7 @@ document.querySelectorAll('.js-tg').forEach(el => {
 (() => {
   // первый экран анимируется на загрузке (CSS), наблюдатель ему не нужен
   const items = [...document.querySelectorAll('.reveal:not(.hero .reveal)')];
+  if (!items.length) return;
   const show = el => el.classList.add('is-in');
   const showAll = () => items.forEach(show);
 
@@ -98,30 +140,6 @@ document.querySelectorAll('.js-tg').forEach(el => {
   }, { threshold: 0 }).observe(hero);
 })();
 
-/* ── Подсветка активного пункта навигации ── */
-(() => {
-  const links = [...document.querySelectorAll('.hdr__nav a')];
-  const map = new Map();
-
-  links.forEach(link => {
-    const section = document.querySelector(link.getAttribute('href'));
-    if (section) map.set(section, link);
-  });
-  if (!map.size || !('IntersectionObserver' in window)) return;
-
-  const visible = new Set();
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
-
-    // активен самый верхний из видимых разделов
-    const top = [...visible].sort((a, b) => a.offsetTop - b.offsetTop)[0];
-    links.forEach(l => l.classList.toggle('is-active', top ? map.get(top) === l : false));
-  }, { rootMargin: '-20% 0px -60% 0px' });
-
-  map.forEach((_, section) => io.observe(section));
-})();
-
 /* ── Аккордеон модулей: плавное раскрытие, открыт только один пункт ──
    <details> по умолчанию переключается мгновенно — высоту анимируем
    вручную (Web Animations API), сам браузер отвечает только за то,
@@ -140,15 +158,20 @@ document.querySelectorAll('.js-tg').forEach(el => {
   });
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const restoreAnchoring = () => {
+    if (!modules.some(module => module.animation)) {
+      document.documentElement.classList.remove('switching-lesson');
+    }
+  };
 
-  const setOpen = (module, open) => {
+  const setOpen = (module, open, instant = false) => {
     const { item, panel } = module;
     const from = item.open ? panel.getBoundingClientRect().height : 0;
     module.animation?.cancel();
     module.animation = null;
     module.opening = open;
 
-    if (motion.matches || typeof panel.animate !== 'function') {
+    if (instant || motion.matches || typeof panel.animate !== 'function') {
       item.open = open;
       panel.style.overflow = '';
       return;
@@ -168,40 +191,61 @@ document.querySelectorAll('.js-tg').forEach(el => {
       animation.cancel();
       module.animation = null;
       panel.style.overflow = '';
+      restoreAnchoring();
     };
   };
 
   modules.forEach(module => {
     module.head.addEventListener('click', event => {
       event.preventDefault();
+      document.documentElement.classList.add('switching-lesson');
       const open = !module.opening;
       if (open) {
+        // Сворачиваем предыдущие панели до отрисовки кадра, чтобы выбранный
+        // урок на телефоне не уехал вверх за пределы экрана.
         modules.forEach(other => {
-          if (other !== module && other.opening) setOpen(other, false);
+          if (other === module || !other.item.open) return;
+          const above = other.item.offsetTop < module.item.offsetTop;
+          setOpen(other, false, above);
         });
       }
       setOpen(module, open);
+      if (open) {
+        const top = module.item.getBoundingClientRect().top;
+        const limit = (document.querySelector('.hdr')?.offsetHeight || 0) + 12;
+        if (top < limit) window.scrollBy({ top: top - limit, behavior: 'instant' });
+      }
+      restoreAnchoring();
     });
   });
 })();
 
-/* ── Лайтбокс отзывов: открыть, листать стрелками/свайпом/клавиатурой ── */
+/* Подгружаем сразу обе пары фотографий при приближении к программе,
+   в том числе снимок из пока закрытого урока. */
+(() => {
+  const program = document.getElementById('program');
+  if (!program || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    program.querySelectorAll('.result-zoom img').forEach(img => { img.loading = 'eager'; });
+    observer.disconnect();
+  }, { rootMargin: '900px 0px' });
+  observer.observe(program);
+})();
+
+/* Отзывы и увеличение снимков до/после. */
 (() => {
   const lb = document.getElementById('lightbox');
-  const revs = document.getElementById('revs');
-  if (!lb || !revs) return;
-
-  const items = [...revs.querySelectorAll('.ph__zoom img')];
-  if (!items.length) return;
-
+  if (!lb || typeof lb.showModal !== 'function') return;
+  const items = [...document.querySelectorAll('#revs .ph__zoom img')];
   const img = lb.querySelector('.lb__img');
   const count = lb.querySelector('.lb__count');
+  const labels = lb.querySelector('figcaption');
+  const frame = lb.querySelector('.lb__frame');
   const btnClose = lb.querySelector('.lb__x');
-  const btnPrev = lb.querySelector('.lb__prev');
-  const btnNext = lb.querySelector('.lb__next');
-
   let index = 0;
-  let trigger = null;
+  let trigger;
+  let review = false;
 
   const show = i => {
     index = (i + items.length) % items.length;
@@ -213,58 +257,70 @@ document.querySelectorAll('.js-tg').forEach(el => {
       const full = new Image();
       full.src = src.dataset.fullSrc;
       full.decode().then(() => {
-        if (items[index] === src) img.src = full.src;
-      }).catch(() => {
-        // Если оригинал недоступен, оставляем миниатюру.
-      });
+        if (review && items[index] === src) img.src = full.src;
+      }).catch(() => { /* Оставляем миниатюру. */ });
     }
     count.textContent = `${index + 1} / ${items.length}`;
   };
 
-  const open = i => {
-    trigger = document.activeElement;
-    show(i);
-    lb.classList.add('is-open');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    btnClose.focus();
-  };
-
-  const close = () => {
-    lb.classList.remove('is-open');
-    lb.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    trigger?.focus();
-  };
+  function open(button, i) {
+    trigger = button;
+    review = i !== undefined;
+    lb.classList.toggle('lb--result', !review);
+    if (labels) labels.hidden = review;
+    if (review) {
+      lb.setAttribute('aria-label', 'Отзывы учениц');
+      show(i);
+    } else {
+      const source = button.querySelector('img');
+      lb.setAttribute('aria-label', source.alt);
+      img.classList.remove('lb__img--trim');
+      img.alt = source.alt;
+      img.src = source.currentSrc || source.src;
+    }
+    document.documentElement.classList.add('lb-open');
+    lb.showModal();
+  }
 
   items.forEach((image, i) => {
-    image.closest('.ph__zoom').addEventListener('click', () => open(i));
+    const button = image.closest('.ph__zoom');
+    button.setAttribute('aria-label', `Открыть отзыв ${i + 1} из ${items.length}. ${image.alt}`);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', () => open(button, i));
+  });
+  document.querySelectorAll('.result-zoom').forEach(button => {
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      open(button);
+    });
   });
 
-  btnClose.addEventListener('click', close);
-  btnPrev.addEventListener('click', () => show(index - 1));
-  btnNext.addEventListener('click', () => show(index + 1));
-
-  lb.addEventListener('click', e => {
-    if (e.target === lb) close();
+  btnClose.addEventListener('click', () => lb.close());
+  lb.querySelector('.lb__prev').addEventListener('click', () => show(index - 1));
+  lb.querySelector('.lb__next').addEventListener('click', () => show(index + 1));
+  lb.addEventListener('click', event => { if (event.target === lb) lb.close(); });
+  lb.addEventListener('close', () => {
+    document.documentElement.classList.remove('lb-open');
+    trigger?.focus({ preventScroll: true });
+  });
+  lb.addEventListener('keydown', event => {
+    if (!review) return;
+    if (event.key === 'ArrowLeft') show(index - 1);
+    if (event.key === 'ArrowRight') show(index + 1);
   });
 
-  document.addEventListener('keydown', e => {
-    if (!lb.classList.contains('is-open')) return;
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(index - 1);
-    if (e.key === 'ArrowRight') show(index + 1);
-  });
-
-  // свайп по фото
-  let touchX = null;
-  const frame = lb.querySelector('.lb__frame');
-  frame.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-  frame.addEventListener('touchend', e => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
-    touchX = null;
+  let start;
+  frame.addEventListener('touchstart', event => {
+    start = review && event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  frame.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) show(index + (dx < 0 ? 1 : -1));
+    start = null;
   });
 })();
 
@@ -286,36 +342,21 @@ document.querySelectorAll('.js-tg').forEach(el => {
     });
   };
 
+  const select = (index, behavior = 'auto') => {
+    track.scrollTo({ left: index === 0 ? 0 : track.scrollWidth - track.clientWidth, behavior });
+  };
   buttons.forEach((button, index) => {
-    button.addEventListener('click', () => {
-      track.scrollTo({ left: index === 0 ? 0 : track.scrollWidth - track.clientWidth });
-    });
+    button.addEventListener('click', () => select(index));
+  });
+  document.querySelector('.mini-course__program-link')?.addEventListener('click', () => {
+    const lesson = document.querySelector('#modules [open][data-offer]');
+    if (!lesson || track.scrollWidth <= track.clientWidth) return;
+    const index = buttons.findIndex(button => button.getAttribute('aria-controls') === 'offer-' + lesson.dataset.offer);
+    if (index >= 0) select(index, 'instant');
   });
   track.addEventListener('scroll', updateSelection, { passive: true });
   window.addEventListener('resize', updateSelection);
   window.addEventListener('pageshow', updateSelection);
   picker.hidden = false;
   updateSelection();
-})();
-
-/* ── Плавный скролл с учётом высоты шапки ── */
-(() => {
-  const header = document.querySelector('.hdr');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      const id = link.getAttribute('href');
-      if (id === '#' || id.length < 2) return;
-
-      const target = document.querySelector(id);
-      if (!target) return;
-
-      e.preventDefault();
-      if (target.hasAttribute('tabindex')) target.focus({ preventScroll: true });
-      const offset = (header?.offsetHeight ?? 0) + 12;
-      const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
-    });
-  });
 })();
