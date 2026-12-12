@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Golos+Text:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="chistki-pilingi.css?v=35">
+  <link rel="stylesheet" href="chistki-pilingi.css?v=38">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -302,53 +302,60 @@
           <p class="lead">Начните с нужной темы или возьмите <a class="mini-course__bundle-link" href="#offer-bundle">два урока и оба протокола в одном комплекте</a>.</p>
 
           <div class="plans">
-            <article class="plan" id="offer-cleansing">
-              <span class="mini-course__offer-icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25"
-                     stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" d="M16 4.5c-1.6 3.2-6 7.3-6 11a6 6 0 1 0 12 0c0-3.7-4.4-7.8-6-11Z"/><path pathLength="1" d="M13.1 16.4a3 3 0 0 0 2.2 2.5M5 25c2 0 3 1.5 5.5 1.5S14 25 16 25s3 1.5 5.5 1.5S25 25 27 25"/></svg>
-              </span>
-              <h3 class="plan__name">Чистка лица</h3>
-              <p class="plan__meta">Чтобы увереннее работать с чисткой лица.</p>
-              <dl class="mini-course__offer-materials">
-                <div>
-                  <dt>Видеоурок</dt>
-                  <dd>Разбираем первую процедуру в косметологии. Рассматриваем её особенности и учимся учитывать запрос пациента и состояние кожи.</dd>
-                </div>
-                <div>
-                  <dt>Протокол</dt>
-                  <dd>Последовательность чистки от подготовки до завершения.</dd>
-                </div>
-              </dl>
-              <p class="plan__price">
-                <s>15&nbsp;990&nbsp;₽</s>
-                <b>6&nbsp;990&nbsp;₽</b>
-              </p>
-              <button type="button" class="btn btn--ghost" data-gc-offer="cleansing" aria-haspopup="dialog">Купить чистку</button>
-            </article>
+            <div class="mini-course__offer-picker" role="group" aria-label="Выбор отдельного урока" hidden>
+              <button type="button" aria-pressed="true" aria-controls="offer-cleansing">Чистка лица</button>
+              <button type="button" aria-pressed="false" aria-controls="offer-peels">Пилинги</button>
+            </div>
 
-            <article class="plan" id="offer-peels">
-              <span class="mini-course__offer-icon" aria-hidden="true">
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25"
-                     stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" d="M5 10c4.5 0 5.5-3 11-3s6.5 3 11 3M5 17c4.5 0 5.5-3 11-3s6.5 3 11 3M5 24c4.5 0 5.5-3 11-3s6.5 3 11 3"/></svg>
-              </span>
-              <h3 class="plan__name">Пилинги</h3>
-              <p class="plan__meta">Чтобы разобраться, какой пилинг подходит и что учесть перед процедурой.</p>
-              <dl class="mini-course__offer-materials">
-                <div>
-                  <dt>Видеоурок</dt>
-                  <dd>Виды пилингов, глубина воздействия, подготовка и восстановление.</dd>
-                </div>
-                <div>
-                  <dt>Протокол</dt>
-                  <dd>Этапы пилинга, с которыми можно свериться при повторении урока.</dd>
-                </div>
-              </dl>
-              <p class="plan__price">
-                <s>15&nbsp;990&nbsp;₽</s>
-                <b>6&nbsp;990&nbsp;₽</b>
-              </p>
-              <button type="button" class="btn btn--ghost" data-gc-offer="peels" aria-haspopup="dialog">Купить пилинги</button>
-            </article>
+            <div class="mini-course__single-offers">
+              <article class="plan" id="offer-cleansing">
+                <span class="mini-course__offer-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25"
+                       stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" d="M16 4.5c-1.6 3.2-6 7.3-6 11a6 6 0 1 0 12 0c0-3.7-4.4-7.8-6-11Z"/><path pathLength="1" d="M13.1 16.4a3 3 0 0 0 2.2 2.5M5 25c2 0 3 1.5 5.5 1.5S14 25 16 25s3 1.5 5.5 1.5S25 25 27 25"/></svg>
+                </span>
+                <h3 class="plan__name">Чистка лица</h3>
+                <p class="plan__meta">Чтобы увереннее работать с чисткой лица.</p>
+                <dl class="mini-course__offer-materials">
+                  <div>
+                    <dt>Видеоурок</dt>
+                    <dd>Разбираем первую процедуру в косметологии. Рассматриваем её особенности и учимся учитывать запрос пациента и состояние кожи.</dd>
+                  </div>
+                  <div>
+                    <dt>Протокол</dt>
+                    <dd>Последовательность чистки от подготовки до завершения.</dd>
+                  </div>
+                </dl>
+                <p class="plan__price">
+                  <s>15&nbsp;990&nbsp;₽</s>
+                  <b>6&nbsp;990&nbsp;₽</b>
+                </p>
+                <button type="button" class="btn btn--ghost" data-gc-offer="cleansing" aria-haspopup="dialog">Купить чистку</button>
+              </article>
+
+              <article class="plan" id="offer-peels">
+                <span class="mini-course__offer-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25"
+                       stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" d="M5 10c4.5 0 5.5-3 11-3s6.5 3 11 3M5 17c4.5 0 5.5-3 11-3s6.5 3 11 3M5 24c4.5 0 5.5-3 11-3s6.5 3 11 3"/></svg>
+                </span>
+                <h3 class="plan__name">Пилинги</h3>
+                <p class="plan__meta">Чтобы разобраться, какой пилинг подходит и что учесть перед процедурой.</p>
+                <dl class="mini-course__offer-materials">
+                  <div>
+                    <dt>Видеоурок</dt>
+                    <dd>Виды пилингов, глубина воздействия, подготовка и восстановление.</dd>
+                  </div>
+                  <div>
+                    <dt>Протокол</dt>
+                    <dd>Этапы пилинга, с которыми можно свериться при повторении урока.</dd>
+                  </div>
+                </dl>
+                <p class="plan__price">
+                  <s>15&nbsp;990&nbsp;₽</s>
+                  <b>6&nbsp;990&nbsp;₽</b>
+                </p>
+                <button type="button" class="btn btn--ghost" data-gc-offer="peels" aria-haspopup="dialog">Купить пилинги</button>
+              </article>
+            </div>
 
             <article class="plan plan--hl" id="offer-bundle" tabindex="-1">
               <span class="mini-course__offer-icon" aria-hidden="true">
@@ -393,6 +400,17 @@
               <p class="mini-course__waitlist-label">Флагманский курс Лианы Шанибовой</p>
               <h2 id="mini-waitlist">Косметология <em>с&nbsp;0</em></h2>
               <p class="mini-course__waitlist-description">Курс для тех, кто хочет освоить профессию косметолога-эстетиста с нуля. Обширная программа, по окончании выдаётся документ государственного образца, сведения о котором вносятся в ФРДО</p>
+            </div>
+            <div class="mini-course__waitlist-action">
+              <p>Предзапись на 2027 год</p>
+              <a class="btn btn--light mini-course__waitlist-link" href="https://forms.yandex.ru/u/6a9c0bf8e010db9317b9187d/"
+                 target="_blank" rel="noopener" aria-label="Анкета предзаписи (откроется в новой вкладке)">
+                Анкета предзаписи
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M4 12 12 4M5 4h7v7"/>
+                </svg>
+              </a>
             </div>
             <div class="mini-course__waitlist-program">
               <h3>Программа курса</h3>
@@ -454,17 +472,6 @@
                   </div>
                 </li>
               </ul>
-            </div>
-            <div class="mini-course__waitlist-action">
-              <p>Предзапись на 2027 год</p>
-              <a class="btn btn--light mini-course__waitlist-link" href="https://forms.yandex.ru/u/6a9c0bf8e010db9317b9187d/"
-                 target="_blank" rel="noopener" aria-label="Анкета предзаписи (откроется в новой вкладке)">
-                Анкета предзаписи
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"
-                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M4 12 12 4M5 4h7v7"/>
-                </svg>
-              </a>
             </div>
           </div>
         </div>
@@ -770,6 +777,6 @@
       });
     })();
   </script>
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=8" defer></script>
 </body>
 </html>

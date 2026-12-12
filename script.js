@@ -268,6 +268,36 @@ document.querySelectorAll('.js-tg').forEach(el => {
   });
 })();
 
+/* ── Выбор отдельного урока на телефоне ── */
+(() => {
+  const track = document.querySelector('.mini-course__single-offers');
+  const picker = document.querySelector('.mini-course__offer-picker');
+  if (!track || !picker) return;
+
+  const buttons = [...picker.querySelectorAll('button')];
+  const updateSelection = () => {
+    const midpoint = (track.scrollWidth - track.clientWidth) / 2;
+    const active = track.scrollLeft > midpoint ? 1 : 0;
+    buttons.forEach((button, index) => {
+      const pressed = String(index === active);
+      if (button.getAttribute('aria-pressed') !== pressed) {
+        button.setAttribute('aria-pressed', pressed);
+      }
+    });
+  };
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      track.scrollTo({ left: index === 0 ? 0 : track.scrollWidth - track.clientWidth });
+    });
+  });
+  track.addEventListener('scroll', updateSelection, { passive: true });
+  window.addEventListener('resize', updateSelection);
+  window.addEventListener('pageshow', updateSelection);
+  picker.hidden = false;
+  updateSelection();
+})();
+
 /* ── Плавный скролл с учётом высоты шапки ── */
 (() => {
   const header = document.querySelector('.hdr');
