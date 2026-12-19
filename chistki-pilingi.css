@@ -163,6 +163,10 @@
   font-size: clamp(42px, 8.2vw, 112px);
 }
 
+.mini-course .hero__lead {
+  text-wrap: balance;
+}
+
 .mini-course .hero__h1 {
   font-size: clamp(44px, 6vw, 88px);
 }
@@ -405,6 +409,60 @@
 
 .mini-course .mini-course__comparison-note .shift__sign {
   margin-top: 0;
+}
+
+.mini-course__payback {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-bottom: clamp(22px, 2.6vw, 36px);
+  padding: clamp(16px, 1.8vw, 24px) clamp(18px, 3vw, 42px);
+  border-block: 1px solid var(--rose);
+  background: linear-gradient(105deg, #edd6c588, #fffaf3a1 72%, transparent);
+  color: var(--ink-70);
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.mini-course__payback p {
+  margin: 0;
+}
+
+.mini-course__payback p:first-child {
+  flex: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.mini-course__payback em {
+  display: block;
+  color: var(--bronze);
+  font: italic 400 clamp(34px, 3.6vw, 48px)/1.08 var(--serif);
+}
+
+.mini-course__payback strong {
+  color: var(--bronze);
+  font-weight: 600;
+}
+
+@media (min-width: 761px) {
+  .mini-course__payback p + p {
+    max-width: 65ch;
+    padding-left: clamp(24px, 4vw, 56px);
+    border-left: 1px solid var(--rose);
+  }
+}
+
+@media (max-width: 760px) {
+  .mini-course__payback {
+    flex-direction: column;
+    gap: 10px;
+    padding-inline: 8px;
+    text-align: center;
+    text-wrap: balance;
+    background: linear-gradient(90deg, transparent, #edd6c57a, transparent);
+  }
 }
 
 .mini-course .plans {
@@ -740,7 +798,10 @@
 
 .mini-course__waitlist-link {
   gap: 10px;
-  padding-inline: 20px;
+  max-width: 100%;
+  padding-inline: clamp(12px, 1.5vw, 20px);
+  white-space: normal;
+  text-align: center;
 }
 
 .mini-course__waitlist-link:focus-visible {
@@ -1128,14 +1189,24 @@
 
 @media (width > 640px) {
   .mini-course .hero {
-    /* Высота шапки вместе с нижней границей. Сетка внутри сохраняет свою высоту. */
     min-block-size: calc(100svh - 70px);
+  }
+}
+
+@media (width > 1120px) {
+  .mini-course .hero {
+    /* Ограничиваем только добавочную высоту. Сетка может расти по содержимому. */
+    min-block-size: min(calc(100svh - 70px), 730px);
+  }
+
+  .mini-course #who {
+    padding-block-start: clamp(76px, 7vw, 118px);
   }
 }
 
 @media (width > 1120px) and (height > 1100px) {
   .mini-course .hero {
-    padding-block-start: min(190px, calc((100svh - 1100px) / 2));
+    padding-block-start: min(48px, calc((100svh - 1100px) / 4));
   }
 }
 
@@ -2486,7 +2557,7 @@ html.gcm-open { overflow: hidden; }
 @media (max-width: 360px) {
   .mini-course .mod { padding: 15px; }
   .mini-course .mod__title { font-size: 24px; }
-  .mini-course .mini-course__waitlist-link { padding-inline: 10px; white-space: normal; }
+  .mini-course .mini-course__waitlist-link { padding-inline: 10px; gap: 6px; font-size: 13px; }
   .mini-course .plan--hl .plan__name { font-size: 24px; }
 }
 
