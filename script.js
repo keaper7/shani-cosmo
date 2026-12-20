@@ -64,8 +64,13 @@ document.querySelectorAll('.js-tg').forEach(el => {
 
   const links = [...document.querySelectorAll('.hdr__nav a[href^="#"]')];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const nativeScrollAnimation = CSS.supports('animation-timeline: scroll(root block)')
+    && CSS.supports('animation-range: 0px 180px');
+  const mobileCover = nativeScrollAnimation ? null : document.querySelector('.mini-course .hero');
+  const mobileMotion = matchMedia('(max-width: 640px) and (prefers-reduced-motion: no-preference)');
   let frame = 0;
   let active;
+  let coverOffset;
   const update = () => {
     frame = 0;
     const max = document.documentElement.scrollHeight - innerHeight;
@@ -77,6 +82,13 @@ document.querySelectorAll('.js-tg').forEach(el => {
       return top <= line && bottom > line;
     });
     bar.style.transform = 'scaleX(' + progress + ')';
+    if (mobileCover && mobileMotion.matches) {
+      const offset = -Math.min(180, Math.max(0, scrollY));
+      if (offset !== coverOffset) {
+        mobileCover.style.setProperty('--mobile-cover-offset', offset + 'ms');
+        coverOffset = offset;
+      }
+    }
     if (current === active) return;
     active = current;
     links.forEach((link, index) => {
@@ -87,6 +99,7 @@ document.querySelectorAll('.js-tg').forEach(el => {
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
+  if (mobileCover) mobileMotion.addEventListener('change', schedule);
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
   update();
 })();

@@ -138,7 +138,9 @@
 }
 
 .mini-course {
-  scroll-padding-top: 84px;
+  --cover-header-height: 70px;
+  --section-scroll-padding: 84px;
+  scroll-padding-top: var(--section-scroll-padding);
 }
 
 .mini-course .sec[id] {
@@ -1182,31 +1184,100 @@
 
 /* Движение и акценты практикума */
 .mini-course .hero {
+  min-block-size: calc(100svh - var(--cover-header-height));
   background:
     radial-gradient(ellipse at 86% 30%, #efded1, transparent 56%),
     radial-gradient(ellipse at 9% 92%, rgba(233, 209, 196, .36), transparent 54%);
 }
 
-@media (width > 640px) {
+.mini-course__hero-content {
+  position: relative;
+}
+
+.mini-course__hero-next {
+  display: none;
+}
+
+@media (width > 1120px) and (height >= 880px) {
   .mini-course .hero {
-    min-block-size: calc(100svh - 70px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mini-course__hero-content {
+    margin-block: auto;
+  }
+
+  .mini-course__hero-next {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+    min-height: 44px;
+    margin-bottom: clamp(16px, 2.4vh, 30px);
+    padding-inline: 8px;
+    color: #704b40;
+    font: 500 13px/1.35 var(--sans);
+    text-decoration: none;
+    text-underline-offset: .3em;
+  }
+
+  .mini-course__hero-next::before,
+  .mini-course__hero-next::after {
+    content: "";
+    width: 36px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #a17365a6);
+  }
+
+  .mini-course__hero-next::after {
+    transform: scaleX(-1);
+  }
+
+  .mini-course__hero-next:is(:hover, :focus-visible) {
+    color: var(--bronze);
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 150px) {
+    @media (width > 640px) {
+      .mini-course .hero__ghost {
+        animation: hero-ghost-drift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px clamp(180px, 27vw, 340px);
+      }
+    }
+
+    @media (width > 1120px) and (height >= 880px) {
+      .mini-course__hero-next:not(:focus-visible) {
+        animation: hero-next-slide linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 150px;
+      }
+    }
+
+    @keyframes hero-ghost-drift {
+      0% { translate: 0 0; }
+      45% { opacity: 1; }
+      100% { translate: 0 clamp(38px, 7vw, 104px); opacity: 0; }
+    }
+
+    @keyframes hero-next-slide {
+      0% { translate: 0 0; }
+      42% { opacity: 1; }
+      100% { translate: 0 64px; opacity: 0; }
+    }
   }
 }
 
 @media (width > 1120px) {
-  .mini-course .hero {
-    /* Ограничиваем только добавочную высоту. Сетка может расти по содержимому. */
-    min-block-size: min(calc(100svh - 70px), 730px);
-  }
-
   .mini-course #who {
     padding-block-start: clamp(76px, 7vw, 118px);
-  }
-}
-
-@media (width > 1120px) and (height > 1100px) {
-  .mini-course .hero {
-    padding-block-start: min(48px, calc((100svh - 1100px) / 4));
+    scroll-margin-top: calc(var(--cover-header-height) - var(--section-scroll-padding));
   }
 }
 
@@ -2876,22 +2947,62 @@ html.gcm-open { overflow: hidden; }
   }
 }
 
-@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (640px < width <= 900px) and (prefers-reduced-motion: no-preference) {
   .mini-course .hero__h1::after {
     animation: serum-settle 1.15s var(--ease) both;
-  }
-  .course-seal.mini-in {
-    animation: seal-in .9s var(--ease) both;
   }
   @keyframes serum-settle {
     from { opacity: .15; translate: 6px -14px; scale: .85; }
   }
-  @keyframes seal-in {
-    from { rotate: -13deg; scale: .82; }
-  }
 }
 
 @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .mini-course .hero__ghost {
+    animation-name: mobile-ghost-drift;
+  }
+  .mini-course .hero__h1::after {
+    animation-name: mobile-serum-drift;
+  }
+
+  .mini-course .hero__ghost,
+  .mini-course .hero__h1::after {
+    /* В запасном режиме 1 px прокрутки соответствует 1 ms анимации. */
+    animation-duration: 180ms;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-play-state: paused;
+    animation-delay: var(--mobile-cover-offset, 0ms);
+  }
+
+  @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 180px) {
+    .mini-course .hero__ghost,
+    .mini-course .hero__h1::after {
+      animation-duration: auto;
+      animation-delay: 0ms;
+      animation-play-state: running;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 180px;
+    }
+  }
+
+  @keyframes mobile-ghost-drift {
+    from { translate: 0 0; }
+    45% { opacity: 1; }
+    to { translate: 0 76px; opacity: 0; }
+  }
+
+  @keyframes mobile-serum-drift {
+    from { translate: 0 0; }
+    to { translate: 18px 43px; opacity: .48; }
+  }
+
+  .course-seal.mini-in {
+    animation: seal-in .9s var(--ease) both;
+  }
+  @keyframes seal-in {
+    from { rotate: -13deg; scale: .82; }
+  }
+
   /* Центр кругов в essence.svg находится в точке (132, 237) на ширине 404. */
   .mini-course__program-intro.mini-in::before {
     content: "";
